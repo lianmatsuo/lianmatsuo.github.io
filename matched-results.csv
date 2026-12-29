@@ -1,0 +1,4 @@
+model,training_seconds,lag_1_autocorrelation_distance,temporal_cross_feature_correlation_drift,mortality_roc_auc,mortality_balanced_accuracy
+HS3F,2194.2,0.223,0.255,0.672,0.501
+ForestFlow,3224.2,0.441,0.405,0.619,0.535
+CTGAN,8017.5,0.447,0.296,0.497,0.507

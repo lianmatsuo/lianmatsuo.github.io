@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lian Matsuo — Software engineer & AI researcher</title>
+<meta name="description" content="Selected research and software by Lian Matsuo. Synthetic ICU trajectories, Consensus and Rep-Tiles at King’s College London, remcycle and Kibsie.">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="research.css">
+<script defer src="recordings.js"></script>
+<script defer src="draw.js"></script>
+<header>
+  <a class="mark" href="#" aria-label="Lian Matsuo home"><svg viewBox="0 0 40 40" width="36" aria-hidden="true"><path stroke="currentColor" stroke-width="4" d="M20 0V40M0 20H40M10 2.68L30 37.32M2.68 10L37.32 30M2.68 30L37.32 10M10 37.32L30 2.68"/></svg></a>
+  <span class="location">London, UK <time></time></span>
+  <nav><a href="#work">Work</a><a href="#research">Research</a><a href="#about">About</a><a href="https://github.com/lianmatsuo">GitHub ↗</a></nav>
+</header>
+<main>
+<section class="hero">
+  <div><h1>Lian Matsuo</h1>
+  <p>I’m a software engineer and AI researcher interested in what models remember, what they forget and how to tell the difference.</p>
+  <a class="mail" href="mailto:lianmatsuo146@gmail.com">Get in touch ↗</a></div>
+  <figure><canvas id="knot" width="1040" height="800" aria-label="A trefoil knot drawn with blue dots"></canvas>
+  <button id="turn" aria-label="Rotate knot"></button></figure>
+</section>
+<section id="work">
+<h2>Selected work</h2>
+<div class="grid">
+<article>
+<div class="cover traces"><canvas width="900" height="560" id="wave" aria-label="Illustration of layered time series"></canvas></div>
+<small>01 &nbsp;/&nbsp; Machine learning</small>
+<h3><button data-open="icu">Synthetic ICU trajectories</button></h3>
+<p>I tested how closely synthetic ICU records preserve hour-to-hour changes in vital signs.</p>
+</article>
+<article>
+<div class="cover terminal"><img src="remcycle.webp" alt="remcycle reviewing project memories in Claude Code"></div>
+<small>02 &nbsp;/&nbsp; Open source</small>
+<h3><button data-open="memory">remcycle</button></h3>
+<p>A memory system for Claude Code that can show you exactly where a decision came from.</p>
+</article>
+<article>
+<div class="cover pet"><img src="kibsie.png" alt="Kibsie’s example morning dashboard with one walk still unassigned"></div>
+<small>03 &nbsp;/&nbsp; Product engineering</small>
+<h3><button data-open="dogs">Kibsie</button></h3>
+<p>I built a platform for Top Dog SF to schedule walks, manage bookings and invoice clients.</p>
+</article>
+</div>
+</section>
+<section id="research" aria-labelledby="kings-title">
+  <div class="research-intro">
+    <h2 id="kings-title">Research at King’s</h2>
+    <p>As a research assistant at King’s College London, I built tools for students to explore how opinions spread through networks and how shapes fit together.</p>
+  </div>
+  <section class="study" aria-labelledby="graph-title">
+    <div class="question">
+      <small>Consensus &nbsp;/&nbsp; Opinion dynamics</small>
+      <h3 id="graph-title">Can one move turn the favourite into the underdog?</h3>
+      <p>One robot starts purple, one green and 98 undecided. Every round, each robot picks a random neighbour. If the neighbour has a colour, the robot copies it. Otherwise it keeps its current state.</p>
+      <p>Purple always starts at node 11. Move green from node 5 to node 72 and purple goes from likely to win to likely to lose. The surprise? All three nodes have five neighbours.</p>
+      <div class="rates">
+        <h4>Purple’s win rate</h4>
+        <div><span>Green at 5</span><span class="track"><span style="width:71.81%"></span></span><strong>71.8%</strong></div>
+        <div><span>Green at 72</span><span class="track"><span style="width:40.91%"></span></span><strong>40.9%</strong></div>
+        <p>Portfolio experiment · 10,000 runs per starting position</p>
+      </div>
+    </div>
+    <div class="evidence">
+      <div class="recording">
+        <video controls playsinline preload="none" poster="network.jpg" src="consensus.mp4" aria-label="Two runs of the 100-node Consensus simulator" aria-describedby="graph-caption"></video>
+        <button hidden class="watch" aria-label="Watch two Consensus runs, 24 seconds">Watch both runs <span>0:24</span></button>
+      </div>
+      <p id="graph-caption">Avis Fung and I used JavaScript and Cytoscape.js to recreate the 100-node layout of a physical exhibit built at the University of São Paulo for the Oxford Maths Festival. Students can rewind a run to see where an opinion took hold.</p>
+      <div class="sources">
+        <a href="https://github.com/davidkmarzagao/connections">View on GitHub ↗</a>
+        <a href="https://arxiv.org/abs/2502.15029">Related paper ↗</a>
+        <a href="https://connections.computer/consensus/credits.html">Project credits ↗</a>
+      </div>
+    </div>
+    <details>
+      <summary>What changed in the first 12 rounds?</summary>
+      <div class="methods">
+        <div>
+          <h4>Reaching undecided robots</h4>
+          <p>Green started near purple at node 5. After 12 rounds, an average of 24 robots were green. Starting at node 72 on the other side of the network, green reached 49 on average. The same number of immediate neighbours gave green access to very different parts of the network.</p>
+          <p>Once everyone has a colour, an opinion can spread only by replacing another. Gauy and colleagues study how this shift affects consensus in <a href="https://arxiv.org/abs/2502.15029">Voter Model Meets Rumour Spreading ↗</a>.</p>
+        </div>
+        <div>
+          <h4>How the comparison works</h4>
+          <p>This portfolio experiment uses the <a href="https://github.com/davidkmarzagao/connections/blob/c626ea3b9c7d3c81332c2eeab68446d82e900bba/consensus/data/Vertices.txt">project’s graph ↗</a>. A preliminary search identified these positions as an example of a reversal. In fresh runs, purple won 7,181 times against node 5 and 4,091 times against node 72.</p>
+          <p>Each pair of runs used the same random choices. Robots sampled neighbours in node ID order and updated simultaneously. The replay shows one pair with different winners, using seed 100185.</p>
+          <p>To reproduce the results, use Mulberry32 seeds 100000 through 109999. At each step, draw one number per robot and sample uniformly from its outgoing list in file order.</p>
+          <a class="repo" href="consensus-trials.csv" download>Download all 20,000 runs (CSV) ↓</a>
+        </div>
+      </div>
+    </details>
+  </section>
+  <section class="study" aria-labelledby="tile-title">
+    <div class="question">
+      <small>Rep-Tiles &nbsp;/&nbsp; Geometry</small>
+      <h3 id="tile-title">Can four small Ls make one large L?</h3>
+      <p>I built a geometry sandbox where students define polygons, rotate pieces and test their solutions. Python and Shapely check for gaps, overlaps and pieces outside the frame.</p>
+      <a class="repo" href="https://github.com/lianmatsuo/rep-tiles-challenge">View on GitHub ↗</a>
+    </div>
+    <div class="evidence">
+      <div class="recording">
+        <video controls playsinline preload="none" poster="tiles-view.jpg" src="rep-tiles.mp4" aria-label="Rep-Tiles demonstration" aria-describedby="tile-caption"></video>
+        <button hidden class="watch" aria-label="Watch Rep-Tiles, 14 seconds">Watch demo <span>0:14</span></button>
+      </div>
+      <p id="tile-caption">I rotate two of the four pieces and fit the last one into the centre. The checker confirms the pieces cover the entire L.</p>
+    </div>
+  </section>
+</section>
+<section id="about"><h2>About</h2>
+<div><p>I work on music copyright software at Stage in London. I graduated from King’s College London with first-class honours in Artificial Intelligence.</p>
+<p>I’m also building Cleverly, a 3D world where students run experiments as they revise for their GCSEs. In one physics lesson, they predict what happens to a cart’s acceleration if they double its mass but keep the pull the same. Then they load the cart, run the experiment and plot the results to see if they were right.</p></div>
+</section>
+</main>
+<footer><a href="mailto:lianmatsuo146@gmail.com">lianmatsuo146@gmail.com ↗</a><a href="https://www.linkedin.com/in/lian-matsuo/">LinkedIn ↗</a></footer>
+<dialog id="icu" aria-labelledby="research-title">
+<small>King’s College London · April 2026</small>
+<h2 id="research-title">Synthetic ICU trajectories</h2>
+<p>A synthetic heart rate can look perfectly plausible in isolation and still jump around wildly over an hour. For my final project, I tested whether models could reproduce the relationships between consecutive readings in MIMIC-III.</p>
+<p>I trained one model to generate a patient’s initial state and another to generate each subsequent hour. I tested two tree-based methods, HS3F and ForestFlow, over three seeds and included CTGAN as a reference.</p>
+<h3>Training time in minutes</h3>
+<div class="bar">CTGAN <b style="width:100%">133.6</b></div>
+<div class="bar">ForestFlow <b style="width:40.2%">53.7</b></div>
+<div class="bar">HS3F <b style="width:27.4%">36.6</b></div>
+<p>HS3F also cut the gap between real and synthetic data in half on one measure of how well each reading tracked the previous hour. The lag-one autocorrelation distance fell from 0.44 with ForestFlow to 0.22.</p>
+<p>That gain had limits. A mortality classifier trained on HS3F data achieved 0.672 ROC-AUC on real patients, yet balanced accuracy was 0.501 at the tested threshold. The generated records still frequently broke clinical plausibility checks.</p>
+<a href="matched-results.csv" download>Download the comparison (CSV) ↓</a>
+<p><small>Synthetic ICU Trajectory Generation via Heterogeneous Tree-Based Flow Matching · Tables 7.1 and 7.2 · nt = 5, nnoise = 5</small></p>
+</dialog>
+<dialog id="memory" aria-labelledby="memory-title">
+<small>Python · Claude Code plugin</small>
+<h2 id="memory-title">remcycle</h2>
+<p>A coding agent can suggest an approach on Monday and remember it as your decision on Tuesday. I built remcycle to keep those two things separate.</p>
+<img src="remcycle.webp" alt="Sample shop project with two memory questions awaiting review">
+<p>It archives sessions locally and uses Claude Code to review new conversations each day. Each memory links back to the original words. When a new decision conflicts with an existing note, you get to decide which one survives.</p>
+<a href="https://github.com/lianmatsuo/remcycle">Explore the source ↗</a>
+</dialog>
+<dialog id="dogs" aria-labelledby="product-title">
+<small>Top Dog SF · Sole developer</small>
+<h2 id="product-title">Kibsie</h2>
+<p>Seven dogs have walks booked today. One has no walker. That’s the first thing the person running the business needs to know.</p>
+<img class="demo" src="kibsie.png" alt="Public demo of the morning overview">
+<p>I built the booking system, staff scheduling, invoicing and client portal. The morning view brings exceptions like an unassigned walk or a late invoice to the surface, so an operator can start there instead of checking every booking.</p>
+<p>Underneath, PostgreSQL row-level security keeps each business’s records separate.</p>
+<a href="https://kibsie.com/product/today">See the daily workflow ↗</a>
+</dialog>
+</html>
